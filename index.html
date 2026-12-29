@@ -1,3 +1,6 @@
+Here is the full updated `index.html` with the reduced spacing before **Course Title**, **Course Code**, and **Report Name**, plus the centered middle block, customizable font size, logo size control, and `mt-auto` footer date.
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -57,7 +60,7 @@
     <header class="no-print bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between shrink-0">
         <div>
             <h1 class="text-base sm:text-lg font-bold text-slate-900">KUET BECM Cover Generator</h1>
-            <p class="text-xs text-slate-500">Centered middle block + customizable font size</p>
+            <p class="text-xs text-slate-500">Compact spacing, centered middle block &amp; customizable font size</p>
         </div>
         <div class="flex items-center gap-2">
             <div class="flex lg:hidden bg-slate-100 p-1 rounded-lg border border-slate-200">
@@ -114,13 +117,13 @@
                 </div>
 
                 <div class="space-y-2.5">
-                    <h2 class="text-xs font-bold uppercase text-slate-500 border-b pb-1">University & Department</h2>
+                    <h2 class="text-xs font-bold uppercase text-slate-500 border-b pb-1">University &amp; Department</h2>
                     <input id="universityName" type="text" value="Khulna University of Engineering & Technology" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg">
                     <input id="departmentName" type="text" value="Department of Building Engineering and Construction Management" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg">
                 </div>
 
                 <div class="space-y-2.5">
-                    <h2 class="text-xs font-bold uppercase text-slate-500 border-b pb-1">Course & Report</h2>
+                    <h2 class="text-xs font-bold uppercase text-slate-500 border-b pb-1">Course &amp; Report</h2>
                     <div class="grid grid-cols-3 gap-2">
                         <div class="col-span-2">
                             <label class="block text-xs font-semibold mb-1">Course Title</label>
@@ -177,11 +180,11 @@
         <!-- Right A4 Preview -->
         <section id="preview-container" class="hidden lg:flex flex-1 bg-slate-200/80 overflow-auto p-6 justify-center items-start">
             <div id="a4-wrapper" class="shadow-2xl bg-white">
-                <div id="a4-preview" class="border-none-style px-14 py-10 flex flex-col justify-between">
+                <div id="a4-preview" class="border-none-style px-14 py-10 flex flex-col justify-start">
 
                     <!-- Top: Logo & Institution -->
-                    <div class="text-center space-y-2">
-                        <div class="flex justify-center items-center min-h-[160px]">
+                    <div class="text-center space-y-1.5">
+                        <div class="flex justify-center items-center min-h-[130px]">
                             <img id="prev-logo"
                                  src="./logo.png"
                                  alt="KUET Logo"
@@ -193,22 +196,22 @@
                             </div>
                         </div>
                         <h1 id="prev-uni" class="text-[20px] font-bold text-black leading-tight pt-1">
-                            Khulna University of Engineering & Technology
+                            Khulna University of Engineering &amp; Technology
                         </h1>
                         <p id="prev-dept" class="text-[16px] text-black leading-snug">
                             Department of Building Engineering and Construction Management
                         </p>
                     </div>
 
-                    <!-- Middle Block: Course Title -> Semester (Centered by default) -->
-                    <div id="middle-content-block" class="my-4 flex flex-col items-center text-center" style="font-size: 15px;">
+                    <!-- Middle Block: Course Title -> Semester (Compact gap after header) -->
+                    <div id="middle-content-block" class="mt-5 flex flex-col items-center text-center" style="font-size: 15px;">
                         <div class="w-full max-w-2xl space-y-5 leading-relaxed">
 
                             <!-- Course & Report -->
                             <div class="space-y-1">
                                 <p><span class="font-bold">Course Title:</span> <span id="prev-courseTitle">Professional Practices</span></p>
                                 <p><span class="font-bold">Course Code:</span> <span id="prev-courseCode">CE 4200</span></p>
-                                <p class="pt-1"><span class="font-bold">Report Name -</span> <span id="prev-reportName">Life Objective Flowchart & Professional Profiles</span></p>
+                                <p class="pt-1"><span class="font-bold">Report Name -</span> <span id="prev-reportName">Life Objective Flowchart &amp; Professional Profiles</span></p>
                             </div>
 
                             <!-- Submitted To -->
@@ -219,14 +222,14 @@
                                     <p id="prev-t1-name" class="font-bold">Dr. Md. Ikramul Hoque</p>
                                     <p id="prev-t1-role">Associate Professor</p>
                                     <p class="prev-t-dept">Department of Building Engineering and Construction Management</p>
-                                    <p class="prev-t-uni">Khulna University of Engineering & Technology (KUET)</p>
+                                    <p class="prev-t-uni">Khulna University of Engineering &amp; Technology (KUET)</p>
                                 </div>
 
                                 <div id="prev-t2-block">
                                     <p id="prev-t2-name" class="font-bold">Md. Hamidul Islam</p>
                                     <p id="prev-t2-role">Assistant Professor</p>
                                     <p class="prev-t-dept">Department of Building Engineering and Construction Management</p>
-                                    <p class="prev-t-uni">Khulna University of Engineering & Technology (KUET)</p>
+                                    <p class="prev-t-uni">Khulna University of Engineering &amp; Technology (KUET)</p>
                                 </div>
                             </div>
 
@@ -245,7 +248,7 @@
                     </div>
 
                     <!-- Footer Date -->
-                    <div class="pt-4 text-center text-[15px] font-bold">
+                    <div class="mt-auto pt-6 text-center text-[15px] font-bold">
                         Date of Submission : <span id="prev-date" class="font-normal">7 December 2026</span>
                     </div>
 
@@ -374,3 +377,5 @@
     </script>
 </body>
 </html>
+
+```
