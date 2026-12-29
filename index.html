@@ -86,4 +86,291 @@
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 mb-1">Upload Logo</label>
-                            <label class="flex items-center justify-center px-3 py-2
+                            <label class="flex items-center justify-center px-3 py-2 text-xs font-semibold bg-white border border-slate-300 rounded-lg cursor-pointer hover:bg-slate-50">
+                                Choose File
+                                <input type="file" id="logoUpload" accept="image/*" class="hidden">
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Middle Block Align</label>
+                            <select id="middleAlign" class="w-full px-2.5 py-2 text-sm bg-white border border-slate-300 rounded-lg">
+                                <option value="center" selected>Middle (Centered)</option>
+                                <option value="left">Left Aligned</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Font Size: <span id="bodyFontVal">15</span>px</label>
+                            <input type="range" id="bodyFontSize" min="12" max="20" step="0.5" value="15" class="w-full accent-emerald-800 mt-2">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Logo Size: <span id="logoSizeVal">170</span>px</label>
+                        <input type="range" id="logoSize" min="110" max="240" value="170" class="w-full accent-emerald-800">
+                    </div>
+                </div>
+
+                <div class="space-y-2.5">
+                    <h2 class="text-xs font-bold uppercase text-slate-500 border-b pb-1">University & Department</h2>
+                    <input id="universityName" type="text" value="Khulna University of Engineering & Technology" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg">
+                    <input id="departmentName" type="text" value="Department of Building Engineering and Construction Management" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg">
+                </div>
+
+                <div class="space-y-2.5">
+                    <h2 class="text-xs font-bold uppercase text-slate-500 border-b pb-1">Course & Report</h2>
+                    <div class="grid grid-cols-3 gap-2">
+                        <div class="col-span-2">
+                            <label class="block text-xs font-semibold mb-1">Course Title</label>
+                            <input id="courseTitle" type="text" value="Professional Practices" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold mb-1">Course Code</label>
+                            <input id="courseCode" type="text" value="CE 4200" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">Report Name</label>
+                        <input id="reportName" type="text" value="Life Objective Flowchart & Professional Profiles" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg">
+                    </div>
+                </div>
+
+                <div class="space-y-2.5">
+                    <div class="flex items-center justify-between border-b pb-1">
+                        <h2 class="text-xs font-bold uppercase text-slate-500">Submitted To (Teachers)</h2>
+                        <label class="flex items-center gap-1.5 text-xs font-medium text-slate-700 cursor-pointer">
+                            <input id="showSecondTeacher" type="checkbox" checked class="accent-emerald-800">
+                            2nd Teacher
+                        </label>
+                    </div>
+                    <input id="teacher1Name" type="text" value="Dr. Md. Ikramul Hoque" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" placeholder="Teacher 1 Name">
+                    <input id="teacher1Role" type="text" value="Associate Professor" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" placeholder="Teacher 1 Designation">
+                    <div id="teacher2Box" class="space-y-2 pt-2 border-t border-slate-100">
+                        <input id="teacher2Name" type="text" value="Md. Hamidul Islam" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" placeholder="Teacher 2 Name">
+                        <input id="teacher2Role" type="text" value="Assistant Professor" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" placeholder="Teacher 2 Designation">
+                    </div>
+                    <input id="teacherDept" type="text" value="Department of Building Engineering and Construction Management" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg">
+                    <input id="teacherUni" type="text" value="Khulna University of Engineering & Technology (KUET)" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg">
+                </div>
+
+                <div class="space-y-2.5">
+                    <h2 class="text-xs font-bold uppercase text-slate-500 border-b pb-1">Submitted By (Student)</h2>
+                    <div class="grid grid-cols-2 gap-2">
+                        <input id="studentName" type="text" value="Sabid Ibne Nur" class="px-3 py-2 text-sm border border-slate-300 rounded-lg" placeholder="Name">
+                        <input id="studentRoll" type="text" value="2123048" class="px-3 py-2 text-sm border border-slate-300 rounded-lg" placeholder="Roll">
+                        <input id="studentYear" type="text" value="4th" class="px-3 py-2 text-sm border border-slate-300 rounded-lg" placeholder="Year">
+                        <select id="studentSemester" class="px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg">
+                            <option value="1st" selected>1st Semester</option>
+                            <option value="2nd">2nd Semester</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">Date of Submission</label>
+                        <input id="submissionDate" type="date" value="2026-12-07" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg">
+                    </div>
+                </div>
+            </form>
+        </aside>
+
+        <!-- Right A4 Preview -->
+        <section id="preview-container" class="hidden lg:flex flex-1 bg-slate-200/80 overflow-auto p-6 justify-center items-start">
+            <div id="a4-wrapper" class="shadow-2xl bg-white">
+                <div id="a4-preview" class="border-none-style px-14 py-10 flex flex-col justify-between">
+
+                    <!-- Top: Logo & Institution -->
+                    <div class="text-center space-y-2">
+                        <div class="flex justify-center items-center min-h-[160px]">
+                            <img id="prev-logo"
+                                 src="./logo.png"
+                                 alt="KUET Logo"
+                                 style="height: 170px; width: auto;"
+                                 class="object-contain"
+                                 onerror="this.style.display='none'; document.getElementById('prev-logo-fallback').classList.remove('hidden');">
+                            <div id="prev-logo-fallback" class="hidden w-36 h-36 rounded-full border-2 border-dashed border-slate-300 flex items-center justify-center text-xs text-slate-400">
+                                logo.png
+                            </div>
+                        </div>
+                        <h1 id="prev-uni" class="text-[20px] font-bold text-black leading-tight pt-1">
+                            Khulna University of Engineering & Technology
+                        </h1>
+                        <p id="prev-dept" class="text-[16px] text-black leading-snug">
+                            Department of Building Engineering and Construction Management
+                        </p>
+                    </div>
+
+                    <!-- Middle Block: Course Title -> Semester (Centered by default) -->
+                    <div id="middle-content-block" class="my-4 flex flex-col items-center text-center" style="font-size: 15px;">
+                        <div class="w-full max-w-2xl space-y-5 leading-relaxed">
+
+                            <!-- Course & Report -->
+                            <div class="space-y-1">
+                                <p><span class="font-bold">Course Title:</span> <span id="prev-courseTitle">Professional Practices</span></p>
+                                <p><span class="font-bold">Course Code:</span> <span id="prev-courseCode">CE 4200</span></p>
+                                <p class="pt-1"><span class="font-bold">Report Name -</span> <span id="prev-reportName">Life Objective Flowchart & Professional Profiles</span></p>
+                            </div>
+
+                            <!-- Submitted To -->
+                            <div class="space-y-3 leading-snug">
+                                <p class="font-bold underline">Submitted To :</p>
+
+                                <div>
+                                    <p id="prev-t1-name" class="font-bold">Dr. Md. Ikramul Hoque</p>
+                                    <p id="prev-t1-role">Associate Professor</p>
+                                    <p class="prev-t-dept">Department of Building Engineering and Construction Management</p>
+                                    <p class="prev-t-uni">Khulna University of Engineering & Technology (KUET)</p>
+                                </div>
+
+                                <div id="prev-t2-block">
+                                    <p id="prev-t2-name" class="font-bold">Md. Hamidul Islam</p>
+                                    <p id="prev-t2-role">Assistant Professor</p>
+                                    <p class="prev-t-dept">Department of Building Engineering and Construction Management</p>
+                                    <p class="prev-t-uni">Khulna University of Engineering & Technology (KUET)</p>
+                                </div>
+                            </div>
+
+                            <!-- Submitted By -->
+                            <div class="space-y-1">
+                                <p class="font-bold underline mb-1.5">Submitted By:</p>
+                                <div class="space-y-0.5">
+                                    <p><span class="font-bold">Name:</span> <span id="prev-studentName">Sabid Ibne Nur</span></p>
+                                    <p><span class="font-bold">Roll :</span> <span id="prev-studentRoll">2123048</span></p>
+                                    <p><span class="font-bold">Year :</span> <span id="prev-studentYear">4th</span></p>
+                                    <p><span class="font-bold">Semester:</span> <span id="prev-studentSemester">1<sup>st</sup></span></p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Footer Date -->
+                    <div class="pt-4 text-center text-[15px] font-bold">
+                        Date of Submission : <span id="prev-date" class="font-normal">7 December 2026</span>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function formatDate(val) {
+            if (!val) return '';
+            const [y, m, d] = val.split('-');
+            const dt = new Date(y, m - 1, d);
+            return dt.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+        }
+
+        function ordinal(sem) {
+            return sem === '2nd' ? '2<sup>nd</sup>' : '1<sup>st</sup>';
+        }
+
+        function updatePreview() {
+            document.getElementById('prev-uni').textContent = document.getElementById('universityName').value;
+            document.getElementById('prev-dept').textContent = document.getElementById('departmentName').value;
+            document.getElementById('prev-courseTitle').textContent = document.getElementById('courseTitle').value;
+            document.getElementById('prev-courseCode').textContent = document.getElementById('courseCode').value;
+            document.getElementById('prev-reportName').textContent = document.getElementById('reportName').value;
+
+            document.getElementById('prev-t1-name').textContent = document.getElementById('teacher1Name').value;
+            document.getElementById('prev-t1-role').textContent = document.getElementById('teacher1Role').value;
+            document.getElementById('prev-t2-name').textContent = document.getElementById('teacher2Name').value;
+            document.getElementById('prev-t2-role').textContent = document.getElementById('teacher2Role').value;
+
+            const showT2 = document.getElementById('showSecondTeacher').checked;
+            document.getElementById('teacher2Box').classList.toggle('hidden', !showT2);
+            document.getElementById('prev-t2-block').classList.toggle('hidden', !showT2);
+
+            const tDept = document.getElementById('teacherDept').value;
+            const tUni = document.getElementById('teacherUni').value;
+            document.querySelectorAll('.prev-t-dept').forEach(el => el.textContent = tDept);
+            document.querySelectorAll('.prev-t-uni').forEach(el => el.textContent = tUni);
+
+            document.getElementById('prev-studentName').textContent = document.getElementById('studentName').value;
+            document.getElementById('prev-studentRoll').textContent = document.getElementById('studentRoll').value;
+            document.getElementById('prev-studentYear').textContent = document.getElementById('studentYear').value;
+            document.getElementById('prev-studentSemester').innerHTML = ordinal(document.getElementById('studentSemester').value);
+            document.getElementById('prev-date').textContent = formatDate(document.getElementById('submissionDate').value);
+
+            const size = document.getElementById('logoSize').value;
+            document.getElementById('logoSizeVal').textContent = size;
+            document.getElementById('prev-logo').style.height = `${size}px`;
+
+            const fontSize = document.getElementById('bodyFontSize').value;
+            document.getElementById('bodyFontVal').textContent = fontSize;
+            const middleBlock = document.getElementById('middle-content-block');
+            middleBlock.style.fontSize = `${fontSize}px`;
+
+            const align = document.getElementById('middleAlign').value;
+            middleBlock.classList.toggle('text-center', align === 'center');
+            middleBlock.classList.toggle('items-center', align === 'center');
+            middleBlock.classList.toggle('text-left', align === 'left');
+            middleBlock.classList.toggle('items-start', align === 'left');
+
+            const a4 = document.getElementById('a4-preview');
+            a4.classList.remove('border-none-style', 'border-simple', 'border-double-style');
+            a4.classList.add(document.getElementById('borderStyle').value);
+        }
+
+        document.getElementById('logoUpload').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = document.getElementById('prev-logo');
+                img.src = ev.target.result;
+                img.style.display = 'block';
+                document.getElementById('prev-logo-fallback').classList.add('hidden');
+            };
+            reader.readAsDataURL(file);
+        });
+
+        function scaleA4Preview() {
+            const container = document.getElementById('preview-container');
+            const wrapper = document.getElementById('a4-wrapper');
+            const preview = document.getElementById('a4-preview');
+            if (container.offsetParent === null) return;
+            const scale = Math.min(1, (container.clientWidth - 48) / 793.7);
+            preview.style.transform = `scale(${scale})`;
+            wrapper.style.width = `${793.7 * scale}px`;
+            wrapper.style.height = `${1122.5 * scale}px`;
+        }
+
+        function switchMobileTab(tab) {
+            const form = document.getElementById('form-panel');
+            const prev = document.getElementById('preview-container');
+            if (tab === 'form') {
+                form.classList.remove('hidden');
+                prev.classList.add('hidden'); prev.classList.remove('flex');
+            } else {
+                form.classList.add('hidden');
+                prev.classList.remove('hidden'); prev.classList.add('flex');
+                setTimeout(scaleA4Preview, 10);
+            }
+        }
+
+        function downloadPDF() {
+            const el = document.getElementById('a4-preview');
+            const prevTransform = el.style.transform;
+            el.style.transform = 'none';
+            const roll = document.getElementById('studentRoll').value.trim() || 'Student';
+            const code = document.getElementById('courseCode').value.trim().replace(/\s+/g, '_') || 'Cover';
+            html2pdf().set({
+                margin: 0,
+                filename: `${code}_Cover_${roll}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            }).from(el).save().finally(() => {
+                el.style.transform = prevTransform;
+            });
+        }
+
+        document.getElementById('cover-form').addEventListener('input', updatePreview);
+        document.getElementById('cover-form').addEventListener('change', updatePreview);
+        window.addEventListener('resize', scaleA4Preview);
+        window.onload = () => { updatePreview(); scaleA4Preview(); };
+    </script>
+</body>
+</html>
