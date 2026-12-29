@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cover Page Generator | Assignment & Lab Report</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter (UI), Merriweather & Cinzel (Academic Cover Typography) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    
+    <!-- html2pdf.js CDN for PDF Download -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                        display: ['Playfair Display', 'serif'],
+                        cinzel: ['Cinzel', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar for Sidebar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* A4 Page Exact Dimensions */
+        #a4-preview {
+            width: 210mm;
+            min-height: 297mm;
+            height: 297mm;
+            background: white;
+            box-sizing: border-box;
+            position: relative;
+            overflow: hidden;
+            transform-origin: top center;
+            transition: transform 0.2s ease-out;
+        }
+
+        /* Border Style Variants */
+        .border-classic {
+            border: 4px double var(--theme-color, #1e3a8a);
+            outline: 1px solid var(--theme-color, #1e3a8a);
+            outline-offset: -10px;
+        }
+
+        .border-modern {
+            border: 2px solid var(--theme-color, #1e3a8a);
+            border-top: 16px solid var(--theme-color, #1e3a8a);
+            border-bottom: 12px solid var(--theme-color, #1e3a8a);
+        }
+
+        .border-elegant {
+            border: 1.5px solid var(--theme-color, #1e3a8a);
+        }
+
+        .corner-accent {
+            display: none;
+            position: absolute;
+            width: 48px;
+            height: 48px;
+            border-color: var(--theme-color, #1e3a8a);
+            border-style: solid;
+            pointer-events: none;
+        }
+        .border-elegant .corner-accent {
+            display: block;
+        }
+        .corner-tl { top: 10px; left: 10px; border-width: 4px 0 0 4px; }
+        .corner-tr { top: 10px; right: 10px; border-width: 4px 4px 0 0; }
+        .corner-bl { bottom: 10px; left: 10px; border-width: 0 0 4px 4px; }
+        .corner-br { bottom: 10px; right: 10px; border-width: 0 4px 4px 0; }
+
+        /* Print Styles */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 0;
+            }
+            body, html {
+                margin: 0 !important;
+                padding: 0 !important;
+                background: white !important;
+                height: auto !important;
+                overflow: visible !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            #preview-container {
+                padding: 0 !important;
+                margin: 0 !important;
+                background: white !important;
+                display: block !important;
+                overflow: visible !important;
+                width: 210mm !important;
+                height: 297mm !important;
+            }
+            #a4-wrapper {
+                width: 210mm !important;
+                height: 297mm !important;
+                margin: 0 !important;
+                box-shadow: none !important;
+            }
+            #a4-preview {
+                transform: none !important;
+                box-shadow: none !important;
+                margin: 0 !important;
+                width: 210mm !important;
+                height: 297mm !important;
+                page-break-after: avoid;
+                page-break-before: avoid;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans h-screen overflow-hidden flex flex-col">
+
+    <!-- Top Navigation Bar (Hidden in Print) -->
+    <header class="no-print bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between shadow-sm z-30 shrink-0">
+        <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-blue-900 text-white flex items-center justify-center shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+            </div>
+            <div>
+                <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">Cover Page Generator</h1>
+                <p class="text-[11px] sm:text-xs text-slate-500">Assignment, Lab Report & Project Covers</p>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex items-center gap-2">
+            <!-- Mobile View Toggle -->
+            <div class="flex lg:hidden bg-slate-100 p-1 rounded-lg border border-slate-200 mr-1">
+                <button id="btn-tab-form" onclick="switchMobileTab('form')" class="px-3 py-1.5 text-xs font-semibold rounded-md bg-white text-slate-900 shadow-sm transition">Edit</button>
+                <button id="btn-tab-preview" onclick="switchMobileTab('preview')" class="px-3 py-1.5 text-xs font-semibold rounded-md text-slate-600 hover:text-slate-900 transition">Preview</button>
+            </div>
+
+            <button onclick="resetForm()" title="Reset Form" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                Reset
+            </button>
+
+            <button onclick="window.print()" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg shadow-sm transition">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                </svg>
+                Print
+            </button>
+
+            <button id="btn-download" onclick="downloadPDF()" class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 text-xs font-semibold text-white bg-blue-900 hover:bg-blue-800 rounded-lg shadow-sm transition">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                <span class="hidden sm:inline">Download PDF</span>
+                <span class="sm:hidden">PDF</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Split Layout -->
+    <main class="flex-1 flex overflow-hidden relative">
+
+        <!-- Left Sidebar: Scrollable Input Form -->
+        <aside id="form-panel" class="no-print w-full lg:w-[440px] xl:w-[480px] bg-white border-r border-slate-200 overflow-y-auto p-4 sm:p-6 shrink-0 z-10">
+            <form id="cover-form" class="space-y-6 pb-8" onsubmit="return false;">
+
+                <!-- Section: Report Type & Styling -->
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-4">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+                        Document Style & Type
+                    </h2>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Report Type</label>
+                            <select id="reportType" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="Assignment">Assignment</option>
+                                <option value="Lab Report">Lab Report</option>
+                                <option value="Project Report">Project Report</option>
+                                <option value="Term Paper">Term Paper</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Border Style</label>
+                            <select id="borderStyle" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="border-classic">Classic Double Border</option>
+                                <option value="border-modern">Modern Minimal</option>
+                                <option value="border-elegant">Elegant Corner</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-4 pt-1">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Theme Accent Color</label>
+                            <div class="flex items-center gap-2">
+                                <input type="color" id="themeColor" value="#1e3a8a" class="w-9 h-9 rounded-lg border border-slate-300 cursor-pointer p-0.5 bg-white">
+                                <div class="flex gap-1.5">
+                                    <button type="button" onclick="setThemeColor('#1e3a8a')" class="w-6 h-6 rounded-full bg-[#1e3a8a] border border-white shadow-sm hover:scale-110 transition" title="Navy Blue"></button>
+                                    <button type="button" onclick="setThemeColor('#0f766e')" class="w-6 h-6 rounded-full bg-[#0f766e] border border-white shadow-sm hover:scale-110 transition" title="Teal"></button>
+                                    <button type="button" onclick="setThemeColor('#7f1d1d')" class="w-6 h-6 rounded-full bg-[#7f1d1d] border border-white shadow-sm hover:scale-110 transition" title="Maroon"></button>
+                                    <button type="button" onclick="setThemeColor('#1e293b')" class="w-6 h-6 rounded-full bg-[#1e293b] border border-white shadow-sm hover:scale-110 transition" title="Slate Dark"></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-right">
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">University Logo</label>
+                            <label class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg text-xs font-medium text-slate-700 cursor-pointer shadow-sm transition">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                                Upload Logo
+                                <input type="file" id="logoUpload" accept="image/*" class="hidden">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section: Institution Details -->
+                <div class="space-y-3">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200 pb-1.5">Institution Details</h2>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">University Name</label>
+                        <input type="text" id="universityName" value="Khulna University of Engineering & Technology (KUET)" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Department Name</label>
+                        <input type="text" id="departmentName" value="Department of Building Engineering and Construction Management" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+
+                <!-- Section: Course & Topic Details -->
+                <div class="space-y-3">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200 pb-1.5">Course & Topic Info</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="sm:col-span-1">
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Course Code</label>
+                            <input type="text" id="courseCode" value="BECM 2101" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Course Title</label>
+                            <input type="text" id="courseTitle" value="Construction Materials & Testing" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="sm:col-span-1">
+                            <label id="label-itemNo" class="block text-xs font-semibold text-slate-700 mb-1">Assignment No.</label>
+                            <input type="text" id="itemNo" value="01" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Title / Topic</label>
+                            <input type="text" id="topicTitle" value="Properties and Quality Control Tests of Ordinary Portland Cement" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section: Submitted By -->
+                <div class="space-y-3">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200 pb-1.5">Submitted By (Student)</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Student Name</label>
+                            <input type="text" id="studentName" value="Md. Tanvir Ahmed" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Roll / Student ID</label>
+                            <input type="text" id="studentRoll" value="2123015" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Year / Term (Semester)</label>
+                            <input type="text" id="yearTerm" value="2nd Year, 1st Term" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Section / Group</label>
+                            <input type="text" id="sectionGroup" value="Section A" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section: Submitted To -->
+                <div class="space-y-3">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200 pb-1.5">Submitted To (Teacher)</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Teacher's Name</label>
+                            <input type="text" id="teacherName" value="Dr. Rafiqul Islam" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Designation</label>
+                            <input type="text" id="teacherDesignation" value="Associate Professor" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Department</label>
+                            <input type="text" id="teacherDept" value="Dept. of BECM, KUET" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section: Dates -->
+                <div class="space-y-3">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200 pb-1.5">Dates</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div id="experimentDateWrapper" class="hidden">
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Date of Experiment</label>
+                            <input type="date" id="experimentDate" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Date of Submission</label>
+                            <input type="date" id="submissionDate" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile Bottom Actions -->
+                <div class="flex sm:hidden gap-2 pt-2">
+                    <button type="button" onclick="resetForm()" class="flex-1 py-2.5 text-xs font-semibold text-slate-600 bg-slate-100 rounded-lg">Reset Form</button>
+                    <button type="button" onclick="window.print()" class="flex-1 py-2.5 text-xs font-semibold text-slate-700 bg-white border border-slate-300 rounded-lg">Print Page</button>
+                </div>
+
+            </form>
+        </aside>
+
+        <!-- Right Panel: Live A4 Preview -->
+        <section id="preview-container" class="hidden lg:flex flex-1 bg-slate-200/80 overflow-auto p-4 sm:p-8 justify-center items-start">
+            <div id="a4-wrapper" class="shadow-2xl bg-white rounded-sm">
+                <!-- EXACT A4 SHEET (210mm x 297mm) -->
+                <div id="a4-preview" class="border-classic p-12 flex flex-col justify-between text-center" style="--theme-color: #1e3a8a;">
+                    
+                    <!-- Elegant Corner Accents (Visible only for Elegant Corner border style) -->
+                    <div class="corner-accent corner-tl"></div>
+                    <div class="corner-accent corner-tr"></div>
+                    <div class="corner-accent corner-bl"></div>
+                    <div class="corner-accent corner-br"></div>
+
+                    <!-- TOP: University & Department -->
+                    <div class="pt-4">
+                        <h1 id="prev-university" class="font-cinzel text-[22px] font-bold tracking-wide leading-snug uppercase" style="color: var(--theme-color);">
+                            Khulna University of Engineering & Technology (KUET)
+                        </h1>
+                        <p id="prev-department" class="font-serif text-[14px] font-bold text-slate-700 mt-2 tracking-wide">
+                            Department of Building Engineering and Construction Management
+                        </p>
+
+                        <!-- Decorative Divider -->
+                        <div class="flex items-center justify-center gap-3 mt-5">
+                            <div class="h-[1.5px] w-24 opacity-40" style="background-color: var(--theme-color);"></div>
+                            <div class="w-2.5 h-2.5 rotate-45" style="background-color: var(--theme-color);"></div>
+                            <div class="h-[1.5px] w-24 opacity-40" style="background-color: var(--theme-color);"></div>
+                        </div>
+
+                        <!-- University Logo Container -->
+                        <div class="mt-8 mb-4 flex justify-center items-center h-32">
+                            <img id="prev-logo-img" src="" alt="University Logo" class="hidden max-h-32 max-w-[140px] object-contain">
+                            <!-- Clean Default SVG Crest Placeholder -->
+                            <div id="prev-logo-placeholder" class="w-28 h-28 rounded-full border-2 border-dashed border-slate-300 flex flex-col items-center justify-center text-slate-400 p-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 mb-1 opacity-70" style="color: var(--theme-color);" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                                </svg>
+                                <span class="text-[9px] font-sans uppercase tracking-wider font-semibold">Logo</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MIDDLE: Report Type, Course & Topic -->
+                    <div class="my-auto py-4">
+                        <div class="inline-block px-8 py-2 rounded-full border-2 mb-6" style="border-color: var(--theme-color); background-color: rgba(30, 58, 138, 0.04);">
+                            <span id="prev-reportType" class="font-display text-2xl font-bold uppercase tracking-[0.15em]" style="color: var(--theme-color);">
+                                Assignment
+                            </span>
+                        </div>
+
+                        <div class="space-y-1.5 mt-2">
+                            <p class="font-serif text-sm text-slate-600 uppercase tracking-widest font-semibold">On</p>
+                            <h2 id="prev-topic" class="font-serif text-[20px] font-bold text-slate-900 leading-relaxed max-w-[90%] mx-auto px-2">
+                                Properties and Quality Control Tests of Ordinary Portland Cement
+                            </h2>
+                        </div>
+
+                        <!-- Course Details Box -->
+                        <div class="mt-8 inline-block bg-slate-50 border border-slate-200 rounded-lg px-8 py-4 text-center min-w-[340px]">
+                            <p class="font-sans text-xs font-bold uppercase tracking-widest text-slate-500 mb-1">Course Information</p>
+                            <p class="font-serif text-[15px] font-bold text-slate-900">
+                                <span id="prev-courseCode" style="color: var(--theme-color);">BECM 2101</span> :
+                                <span id="prev-courseTitle">Construction Materials & Testing</span>
+                            </p>
+                            <p class="font-sans text-xs font-semibold text-slate-600 mt-2">
+                                <span id="prev-itemNo-label">Assignment No.</span>: <span id="prev-itemNo" class="text-slate-900 font-bold">01</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- BOTTOM: Submitted By & Submitted To -->
+                    <div class="pb-4">
+                        <div class="grid grid-cols-2 gap-6 text-left mt-6">
+                            <!-- Submitted By Box -->
+                            <div class="border border-slate-300 rounded-lg p-5 relative bg-white">
+                                <div class="absolute -top-3 left-4 bg-white px-2">
+                                    <span class="font-sans text-xs font-bold uppercase tracking-widest" style="color: var(--theme-color);">Submitted By</span>
+                                </div>
+                                <div class="space-y-1.5 pt-1 font-serif text-[13px] text-slate-800">
+                                    <p class="font-bold text-[15px] text-slate-900" id="prev-studentName">Md. Tanvir Ahmed</p>
+                                    <p><span class="font-sans text-xs font-semibold text-slate-500 uppercase">Roll / ID:</span> <span id="prev-studentRoll" class="font-bold">2123015</span></p>
+                                    <p><span class="font-sans text-xs font-semibold text-slate-500 uppercase">Year/Term:</span> <span id="prev-yearTerm">2nd Year, 1st Term</span></p>
+                                    <p><span class="font-sans text-xs font-semibold text-slate-500 uppercase">Section:</span> <span id="prev-sectionGroup">Section A</span></p>
+                                </div>
+                            </div>
+
+                            <!-- Submitted To Box -->
+                            <div class="border border-slate-300 rounded-lg p-5 relative bg-white">
+                                <div class="absolute -top-3 left-4 bg-white px-2">
+                                    <span class="font-sans text-xs font-bold uppercase tracking-widest" style="color: var(--theme-color);">Submitted To</span>
+                                </div>
+                                <div class="space-y-1.5 pt-1 font-serif text-[13px] text-slate-800">
+                                    <p class="font-bold text-[15px] text-slate-900" id="prev-teacherName">Dr. Rafiqul Islam</p>
+                                    <p id="prev-teacherDesignation" class="font-semibold text-slate-700">Associate Professor</p>
+                                    <p id="prev-teacherDept" class="text-slate-600">Dept. of BECM, KUET</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Dates Footer -->
+                        <div class="mt-8 pt-4 border-t border-slate-200 flex items-center justify-center gap-8 font-serif text-[13px] text-slate-700">
+                            <p id="prev-expDate-container" class="hidden">
+                                <span class="font-sans text-xs font-bold uppercase tracking-wider text-slate-500">Date of Experiment:</span>
+                                <span id="prev-experimentDate" class="font-bold text-slate-900 ml-1">—</span>
+                            </p>
+                            <p>
+                                <span class="font-sans text-xs font-bold uppercase tracking-wider text-slate-500">Date of Submission:</span>
+                                <span id="prev-submissionDate" class="font-bold text-slate-900 ml-1">—</span>
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Utility: Format YYYY-MM-DD to readable date (e.g., 29 December 2026)
+        function formatDate(dateString) {
+            if (!dateString) return '—';
+            const [year, month, day] = dateString.split('-');
+            const date = new Date(year, month - 1, day);
+            return date.toLocaleDateString('en-GB', {
+                day: '2-digit',
+                month: 'long',
+                year: 'numeric'
+            });
+        }
+
+        // Default Dates to Today
+        function initDates() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('submissionDate').value = today;
+            document.getElementById('experimentDate').value = today;
+        }
+
+        // Bind Form Inputs to Live Preview
+        function updatePreview() {
+            const reportType = document.getElementById('reportType').value;
+            document.getElementById('prev-reportType').textContent = reportType;
+
+            // Update Item No. label & Experiment Date visibility based on Report Type
+            const labelItemNo = document.getElementById('label-itemNo');
+            const prevItemNoLabel = document.getElementById('prev-itemNo-label');
+            const expDateWrapper = document.getElementById('experimentDateWrapper');
+            const prevExpDateContainer = document.getElementById('prev-expDate-container');
+
+            if (reportType === 'Lab Report') {
+                labelItemNo.textContent = 'Experiment No.';
+                prevItemNoLabel.textContent = 'Experiment No.';
+                expDateWrapper.classList.remove('hidden');
+                prevExpDateContainer.classList.remove('hidden');
+            } else if (reportType === 'Project Report') {
+                labelItemNo.textContent = 'Project No.';
+                prevItemNoLabel.textContent = 'Project No.';
+                expDateWrapper.classList.add('hidden');
+                prevExpDateContainer.classList.add('hidden');
+            } else if (reportType === 'Term Paper') {
+                labelItemNo.textContent = 'Paper No.';
+                prevItemNoLabel.textContent = 'Paper No.';
+                expDateWrapper.classList.add('hidden');
+                prevExpDateContainer.classList.add('hidden');
+            } else {
+                labelItemNo.textContent = 'Assignment No.';
+                prevItemNoLabel.textContent = 'Assignment No.';
+                expDateWrapper.classList.add('hidden');
+                prevExpDateContainer.classList.add('hidden');
+            }
+
+            // Text Fields Mapping
+            const fields = [
+                ['universityName', 'prev-university'],
+                ['departmentName', 'prev-department'],
+                ['courseCode', 'prev-courseCode'],
+                ['courseTitle', 'prev-courseTitle'],
+                ['itemNo', 'prev-itemNo'],
+                ['topicTitle', 'prev-topic'],
+                ['studentName', 'prev-studentName'],
+                ['studentRoll', 'prev-studentRoll'],
+                ['yearTerm', 'prev-yearTerm'],
+                ['sectionGroup', 'prev-sectionGroup'],
+                ['teacherName', 'prev-teacherName'],
+                ['teacherDesignation', 'prev-teacherDesignation'],
+                ['teacherDept', 'prev-teacherDept']
+            ];
+
+            fields.forEach(([inputId, previewId]) => {
+                const val = document.getElementById(inputId).value.trim();
+                document.getElementById(previewId).textContent = val || '—';
+            });
+
+            // Dates
+            document.getElementById('prev-submissionDate').textContent = formatDate(document.getElementById('submissionDate').value);
+            document.getElementById('prev-experimentDate').textContent = formatDate(document.getElementById('experimentDate').value);
+
+            // Border Style & Theme Color
+            const a4 = document.getElementById('a4-preview');
+            const borderStyle = document.getElementById('borderStyle').value;
+            a4.classList.remove('border-classic', 'border-modern', 'border-elegant');
+            a4.classList.add(borderStyle);
+
+            const themeColor = document.getElementById('themeColor').value;
+            a4.style.setProperty('--theme-color', themeColor);
+        }
+
+        // Quick Theme Color Preset Picker
+        function setThemeColor(hex) {
+            document.getElementById('themeColor').value = hex;
+            updatePreview();
+        }
+
+        // Handle Custom Logo Upload
+        document.getElementById('logoUpload').addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = document.getElementById('prev-logo-img');
+                const placeholder = document.getElementById('prev-logo-placeholder');
+                img.src = e.target.result;
+                img.classList.remove('hidden');
+                placeholder.classList.add('hidden');
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // Responsive A4 Scaling to fit Viewport
+        function scaleA4Preview() {
+            const container = document.getElementById('preview-container');
+            const wrapper = document.getElementById('a4-wrapper');
+            const preview = document.getElementById('a4-preview');
+
+            if (container.offsetParent === null) return; // Hidden on mobile edit tab
+
+            const availableWidth = container.clientWidth - 48; // padding buffer
+            const a4WidthPx = 793.7; // 210mm at 96dpi
+            const a4HeightPx = 1122.5; // 297mm at 96dpi
+
+            const scale = Math.min(1, availableWidth / a4WidthPx);
+
+            preview.style.transform = `scale(${scale})`;
+            wrapper.style.width = `${a4WidthPx * scale}px`;
+            wrapper.style.height = `${a4HeightPx * scale}px`;
+        }
+
+        // Mobile Tab Switcher
+        function switchMobileTab(tab) {
+            const formPanel = document.getElementById('form-panel');
+            const previewPanel = document.getElementById('preview-container');
+            const btnForm = document.getElementById('btn-tab-form');
+            const btnPreview = document.getElementById('btn-tab-preview');
+
+            if (tab === 'form') {
+                formPanel.classList.remove('hidden');
+                previewPanel.classList.add('hidden');
+                previewPanel.classList.remove('flex');
+                btnForm.classList.add('bg-white', 'text-slate-900', 'shadow-sm');
+                btnForm.classList.remove('text-slate-600');
+                btnPreview.classList.remove('bg-white', 'text-slate-900', 'shadow-sm');
+                btnPreview.classList.add('text-slate-600');
+            } else {
+                formPanel.classList.add('hidden');
+                previewPanel.classList.remove('hidden');
+                previewPanel.classList.add('flex');
+                btnPreview.classList.add('bg-white', 'text-slate-900', 'shadow-sm');
+                btnPreview.classList.remove('text-slate-600');
+                btnForm.classList.remove('bg-white', 'text-slate-900', 'shadow-sm');
+                btnForm.classList.add('text-slate-600');
+                setTimeout(scaleA4Preview, 10);
+            }
+        }
+
+        // Download as crisp A4 PDF using html2pdf.js
+        function downloadPDF() {
+            const btn = document.getElementById('btn-download');
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = `<span class="animate-pulse">Generating...</span>`;
+            btn.disabled = true;
+
+            const element = document.getElementById('a4-preview');
+            const prevTransform = element.style.transform;
+            const prevBorderRadius = element.style.borderRadius;
+
+            // Temporarily reset scale for full-resolution PDF capture
+            element.style.transform = 'none';
+            element.style.borderRadius = '0';
+
+            const courseCode = document.getElementById('courseCode').value.trim().replace(/\s+/g, '_') || 'Cover';
+            const reportType = document.getElementById('reportType').value.replace(/\s+/g, '_');
+            const roll = document.getElementById('studentRoll').value.trim() || 'Student';
+            const filename = `${courseCode}_${reportType}_${roll}.pdf`;
+
+            const opt = {
+                margin: 0,
+                filename: filename,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true, letterRendering: true },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            html2pdf().set(opt).from(element).save().then(() => {
+                element.style.transform = prevTransform;
+                element.style.borderRadius = prevBorderRadius;
+                btn.innerHTML = originalHTML;
+                btn.disabled = false;
+            }).catch((err) => {
+                console.error('PDF generation failed:', err);
+                element.style.transform = prevTransform;
+                element.style.borderRadius = prevBorderRadius;
+                btn.innerHTML = originalHTML;
+                btn.disabled = false;
+            });
+        }
+
+        // Reset Form to defaults
+        function resetForm() {
+            document.getElementById('cover-form').reset();
+            initDates();
+            document.getElementById('themeColor').value = '#1e3a8a';
+            document.getElementById('prev-logo-img').src = '';
+            document.getElementById('prev-logo-img').classList.add('hidden');
+            document.getElementById('prev-logo-placeholder').classList.remove('hidden');
+            updatePreview();
+        }
+
+        // Event Listeners
+        document.getElementById('cover-form').addEventListener('input', updatePreview);
+        document.getElementById('cover-form').addEventListener('change', updatePreview);
+        window.addEventListener('resize', scaleA4Preview);
+
+        // Initialize on load
+        window.onload = function() {
+            initDates();
+            updatePreview();
+            scaleA4Preview();
+        };
+    </script>
+</body>
+</html>
