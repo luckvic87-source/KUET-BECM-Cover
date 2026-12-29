@@ -57,7 +57,7 @@
     <header class="no-print bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between shrink-0">
         <div>
             <h1 class="text-base sm:text-lg font-bold text-slate-900">KUET BECM Cover Generator</h1>
-            <p class="text-xs text-slate-500">Large university title, compact spacing &amp; customizable font sizes</p>
+            <p class="text-xs text-slate-500">Large university title, compact spacing &amp; aligned Submitted By</p>
         </div>
         <div class="flex items-center gap-2">
             <div class="flex lg:hidden bg-slate-100 p-1 rounded-lg border border-slate-200">
@@ -206,7 +206,7 @@
                         </p>
                     </div>
 
-                    <!-- Middle Block: Course Title -> Semester (Compact gap after header) -->
+                    <!-- Middle Block: Course Title -> Semester -->
                     <div id="middle-content-block" class="mt-5 flex flex-col items-center text-center" style="font-size: 15px;">
                         <div class="w-full max-w-2xl space-y-5 leading-relaxed">
 
@@ -236,23 +236,26 @@
                                 </div>
                             </div>
 
-                           <!-- Submitted By -->
-<div class="mt-18 space-y-1 text-left w-fit mx-auto">
-    <p class="font-bold underline mb-1.5 text-center">Submitted By:</p>
-    <div class="grid grid-cols-[95px_1fr] gap-x-2 gap-y-0.5 leading-snug">
-        <span class="font-bold">Name:</span>
-        <span id="prev-studentName">Sabid Ibne Nur</span>
+                            <!-- Submitted By (Extra gap before, compact left-aligned table inside) -->
+                            <div id="submitted-by-block" class="mt-10 space-y-1 text-left w-fit mx-auto">
+                                <p class="font-bold underline mb-1.5 text-center">Submitted By:</p>
+                                <div class="grid grid-cols-[95px_1fr] gap-x-2 gap-y-0.5 leading-snug">
+                                    <span class="font-bold">Name:</span>
+                                    <span id="prev-studentName">Sabid Ibne Nur</span>
 
-        <span class="font-bold">Roll :</span>
-        <span id="prev-studentRoll">2123048</span>
+                                    <span class="font-bold">Roll :</span>
+                                    <span id="prev-studentRoll">2123048</span>
 
-        <span class="font-bold">Year :</span>
-        <span id="prev-studentYear">4th</span>
+                                    <span class="font-bold">Year :</span>
+                                    <span id="prev-studentYear">4th</span>
 
-        <span class="font-bold">Semester:</span>
-        <span id="prev-studentSemester">1<sup>st</sup></span>
-    </div>
-</div>
+                                    <span class="font-bold">Semester:</span>
+                                    <span id="prev-studentSemester">1<sup>st</sup></span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
 
                     <!-- Footer Date -->
                     <div class="mt-auto pt-6 text-center text-[15px] font-bold">
@@ -321,6 +324,10 @@
             middleBlock.classList.toggle('items-center', align === 'center');
             middleBlock.classList.toggle('text-left', align === 'left');
             middleBlock.classList.toggle('items-start', align === 'left');
+
+            const submittedBy = document.getElementById('submitted-by-block');
+            submittedBy.classList.toggle('mx-auto', align === 'center');
+            submittedBy.classList.toggle('mx-0', align === 'left');
 
             const a4 = document.getElementById('a4-preview');
             a4.classList.remove('border-none-style', 'border-simple', 'border-double-style');
