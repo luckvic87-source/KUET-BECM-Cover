@@ -1,6 +1,3 @@
-Here is the full updated `index.html` with the reduced spacing before **Course Title**, **Course Code**, and **Report Name**, plus the centered middle block, customizable font size, logo size control, and `mt-auto` footer date.
-
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -60,7 +57,7 @@ Here is the full updated `index.html` with the reduced spacing before **Course T
     <header class="no-print bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between shrink-0">
         <div>
             <h1 class="text-base sm:text-lg font-bold text-slate-900">KUET BECM Cover Generator</h1>
-            <p class="text-xs text-slate-500">Compact spacing, centered middle block &amp; customizable font size</p>
+            <p class="text-xs text-slate-500">Large university title, compact spacing &amp; customizable font sizes</p>
         </div>
         <div class="flex items-center gap-2">
             <div class="flex lg:hidden bg-slate-100 p-1 rounded-lg border border-slate-200">
@@ -105,14 +102,20 @@ Here is the full updated `index.html` with the reduced spacing before **Course T
                             </select>
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1">Font Size: <span id="bodyFontVal">15</span>px</label>
-                            <input type="range" id="bodyFontSize" min="12" max="20" step="0.5" value="15" class="w-full accent-emerald-800 mt-2">
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">University Font: <span id="uniFontVal">25</span>px</label>
+                            <input type="range" id="uniFontSize" min="18" max="36" step="1" value="25" class="w-full accent-emerald-800 mt-2">
                         </div>
                     </div>
 
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Logo Size: <span id="logoSizeVal">170</span>px</label>
-                        <input type="range" id="logoSize" min="110" max="240" value="170" class="w-full accent-emerald-800">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Body Font: <span id="bodyFontVal">15</span>px</label>
+                            <input type="range" id="bodyFontSize" min="12" max="20" step="0.5" value="15" class="w-full accent-emerald-800 mt-2">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Logo Size: <span id="logoSizeVal">170</span>px</label>
+                            <input type="range" id="logoSize" min="110" max="240" value="170" class="w-full accent-emerald-800 mt-2">
+                        </div>
                     </div>
                 </div>
 
@@ -195,7 +198,7 @@ Here is the full updated `index.html` with the reduced spacing before **Course T
                                 logo.png
                             </div>
                         </div>
-                        <h1 id="prev-uni" class="text-[20px] font-bold text-black leading-tight pt-1">
+                        <h1 id="prev-uni" class="font-bold text-black leading-tight pt-1" style="font-size: 25px;">
                             Khulna University of Engineering &amp; Technology
                         </h1>
                         <p id="prev-dept" class="text-[16px] text-black leading-snug">
@@ -300,6 +303,10 @@ Here is the full updated `index.html` with the reduced spacing before **Course T
             document.getElementById('logoSizeVal').textContent = size;
             document.getElementById('prev-logo').style.height = `${size}px`;
 
+            const uniFontSize = document.getElementById('uniFontSize').value;
+            document.getElementById('uniFontVal').textContent = uniFontSize;
+            document.getElementById('prev-uni').style.fontSize = `${uniFontSize}px`;
+
             const fontSize = document.getElementById('bodyFontSize').value;
             document.getElementById('bodyFontVal').textContent = fontSize;
             const middleBlock = document.getElementById('middle-content-block');
@@ -377,5 +384,3 @@ Here is the full updated `index.html` with the reduced spacing before **Course T
     </script>
 </body>
 </html>
-
-```
