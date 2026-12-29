@@ -183,7 +183,7 @@
         <!-- Right A4 Preview -->
         <section id="preview-container" class="hidden lg:flex flex-1 bg-slate-200/80 overflow-auto p-6 justify-center items-start">
             <div id="a4-wrapper" class="shadow-2xl bg-white">
-                <div id="a4-preview" class="border-none-style px-14 py-10 flex flex-col justify-start">
+                <div id="a4-preview" class="border-none-style px-14 py-9 flex flex-col justify-start">
 
                     <!-- Top: Logo & Institution -->
                     <div class="text-center space-y-1.5">
@@ -206,7 +206,7 @@
                         </p>
                     </div>
 
-                    <!-- Middle Block: Course Title -> Semester -->
+                    <!-- Middle Block: Course Title -> Submitted To -->
                     <div id="middle-content-block" class="mt-5 flex flex-col items-center text-center" style="font-size: 15px;">
                         <div class="w-full max-w-2xl space-y-5 leading-relaxed">
 
@@ -236,30 +236,31 @@
                                 </div>
                             </div>
 
-                            <!-- Submitted By (Extra gap before, compact left-aligned table inside) -->
-                            <div id="submitted-by-block" class="mt-10 space-y-1 text-left w-fit mx-auto">
-                                <p class="font-bold underline mb-1.5 text-center">Submitted By:</p>
-                                <div class="grid grid-cols-[95px_1fr] gap-x-2 gap-y-0.5 leading-snug">
-                                    <span class="font-bold">Name:</span>
-                                    <span id="prev-studentName">Sabid Ibne Nur</span>
-
-                                    <span class="font-bold">Roll :</span>
-                                    <span id="prev-studentRoll">2123048</span>
-
-                                    <span class="font-bold">Year :</span>
-                                    <span id="prev-studentYear">4th</span>
-
-                                    <span class="font-bold">Semester:</span>
-                                    <span id="prev-studentSemester">1<sup>st</sup></span>
-                                </div>
-                            </div>
-
                         </div>
                     </div>
 
-                    <!-- Footer Date -->
-                    <div class="mt-auto pt-6 text-center text-[15px] font-bold">
-                        Date of Submission : <span id="prev-date" class="font-normal">7 December 2026</span>
+                    <!-- Bottom Group: Submitted By + Date of Submission -->
+                    <div id="bottom-content-block" class="mt-auto pt-6 text-center" style="font-size: 15px;">
+                        <div id="submitted-by-block" class="mb-7 space-y-1 text-left w-fit mx-auto">
+                            <p class="font-bold underline mb-1.5 text-center">Submitted By:</p>
+                            <div class="grid grid-cols-[95px_1fr] gap-x-2 gap-y-0.5 leading-snug">
+                                <span class="font-bold">Name:</span>
+                                <span id="prev-studentName">Sabid Ibne Nur</span>
+
+                                <span class="font-bold">Roll :</span>
+                                <span id="prev-studentRoll">2123048</span>
+
+                                <span class="font-bold">Year :</span>
+                                <span id="prev-studentYear">4th</span>
+
+                                <span class="font-bold">Semester:</span>
+                                <span id="prev-studentSemester">1<sup>st</sup></span>
+                            </div>
+                        </div>
+
+                        <div class="font-bold">
+                            Date of Submission : <span id="prev-date" class="font-normal">7 December 2026</span>
+                        </div>
                     </div>
 
                 </div>
@@ -317,7 +318,9 @@
             const fontSize = document.getElementById('bodyFontSize').value;
             document.getElementById('bodyFontVal').textContent = fontSize;
             const middleBlock = document.getElementById('middle-content-block');
+            const bottomBlock = document.getElementById('bottom-content-block');
             middleBlock.style.fontSize = `${fontSize}px`;
+            bottomBlock.style.fontSize = `${fontSize}px`;
 
             const align = document.getElementById('middleAlign').value;
             middleBlock.classList.toggle('text-center', align === 'center');
